@@ -487,7 +487,10 @@
   ;; pi-acp adapter, injected by nix home-manager
   (agent-shell-pi-acp-command '("@piAcpCommand@"))
   ;; one agent configured, so skip the picker everywhere
-  (agent-shell-preferred-agent-config 'pi))
+  (agent-shell-preferred-agent-config 'pi)
+  ;; replay the whole conversation when a session is loaded, instead of the
+  ;; default 'first-last (first + last turn plus a "truncated history" note)
+  (agent-shell-session-restore-verbosity 'full))
 
 (use-package agent-shell-permission-transient
   :after agent-shell
