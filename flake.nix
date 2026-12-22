@@ -51,7 +51,7 @@
   outputs = inputs@{ self, flake-parts, ... }:
     flake-parts.lib.mkFlake { inherit inputs; }
       {
-        systems = [ "x86_64-darwin" ];
+        systems = [ "x86_64-darwin" "aarch64-darwin" ];
 
         imports = [
           inputs.nixos-flake.flakeModule
@@ -60,11 +60,10 @@
           ./modules/darwin
         ];
 
-        flake = {
-          # Configurations for macOS machines
-          darwinConfigurations = {
-            invernomuto = self.nixos-flake.lib.mkMacosSystem {
-              nixpkgs.hostPlatform = "x86_64-darwin";
+        flake =
+          let
+            mkInvernomuto = hostPlatform: self.nixos-flake.lib.mkMacosSystem {
+              nixpkgs.hostPlatform = hostPlatform;
 
               imports = [
                 self.darwinModules.default
@@ -74,7 +73,15 @@
                 ./modules/darwin/services/pueue.nix
               ];
             };
+          in
+          {
+            # Configurations for macOS machines
+            darwinConfigurations = {
+              invernomuto = mkInvernomuto "x86_64-darwin";
+
+              #   nix build .#darwinConfigurations.invernomuto-aarch64.system
+              invernomuto-aarch64 = mkInvernomuto "aarch64-darwin";
+            };
           };
-        };
       };
 }
