@@ -2,11 +2,11 @@
   "nodes": {
     "agent-session-manager": {
       "locked": {
-        "lastModified": 1794930738,
-        "narHash": "sha256-vHrZIkFhL/dG3d1DCHaOvPtMsvazg7OvcHwL4dyzlKg=",
+        "lastModified": 1798580117,
+        "narHash": "sha256-mZy3po1zLBdD3y59e+VvrbPxx5H7BGWc38rKzJqg92s=",
         "owner": "carloaromando",
         "repo": "agent-session-manager",
-        "rev": "dc1a37e14c30eade78abf084bf4c8e5367519042",
+        "rev": "391cbabdc6564a3286dd3d74388f4e079cee27a6",
         "type": "github"
       },
       "original": {
