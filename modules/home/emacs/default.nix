@@ -3,7 +3,7 @@ let
   rubrication-theme = pkgs.callPackage ./rubrication-theme { inherit (pkgs.emacsPackages) trivialBuild; };
   rubricationThemePath = "${rubrication-theme}/share/emacs/site-lisp/rubrication-theme.el";
   agentSessionManagerOverlay =
-    flake.inputs.agent-session-manager.overlays.default;
+    flake.inputs.agent-session-manager.overlays.emacsPackages;
 in
 {
   programs.emacs = {
